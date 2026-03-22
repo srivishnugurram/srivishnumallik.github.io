@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sri Vishnu Mallik — Cybersecurity Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050A0F;
+    --bg2: #080F17;
+    --panel: #0D1B2A;
+    --border: #1A2E45;
+    --accent: #00D4FF;
+    --accent2: #00FF94;
+    --accent3: #FF6B35;
+    --text: #E8F0F7;
+    --muted: #6B8CAE;
+    --mono: 'Space Mono', monospace;
+    --display: 'Syne', sans-serif;
+    --body: 'DM Sans', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed;
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s;
+    mix-blend-mode: screen;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.15s ease;
+    opacity: 0.5;
+  }
+
+  /* Noise overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9997;
+    opacity: 0.4;
+  }
+
+  /* Grid background */
+  .grid-bg {
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid transparent;
+    transition: all 0.3s;
+  }
+  nav.scrolled {
+    background: rgba(5,10,15,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom-color: var(--border);
+  }
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 2px;
+  }
+  .nav-logo span { color: var(--muted); }
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0; right: 0;
+    height: 1px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transition: transform 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(0,212,255,0.08) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  .hero-glow2 {
+    position: absolute;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(0,255,148,0.06) 0%, transparent 70%);
+    bottom: 10%; right: 5%;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent2);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.2s forwards;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 24px; height: 1px;
+    background: var(--accent2);
+  }
+
+  .hero-name {
+    font-family: var(--display);
+    font-size: clamp(56px, 8vw, 100px);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -3px;
+    margin-bottom: 8px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.3s forwards;
+  }
+  .hero-name .line1 { color: var(--text); display: block; }
+  .hero-name .line2 {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(0,212,255,0.4);
+    display: block;
+  }
+
+  .hero-title {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin: 24px 0 28px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.5s forwards;
+  }
+
+  .hero-desc {
+    font-size: 17px;
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 560px;
+    margin-bottom: 44px;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.6s forwards;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.7s forwards;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    background: var(--accent);
+    color: var(--bg);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: none;
+    transition: all 0.2s;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+  .btn-primary:hover {
+    background: var(--accent2);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(0,212,255,0.3);
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 28px;
+    background: transparent;
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    cursor: none;
+    transition: all 0.2s;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+  .btn-outline:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  /* Scroll indicator */
+  .scroll-hint {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    animation: fadeIn 1s 1.5s forwards;
+  }
+  .scroll-hint span {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 48px;
+    background: linear-gradient(var(--accent), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  /* SECTION COMMON */
+  section {
+    position: relative;
+    z-index: 2;
+    padding: 100px 48px;
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 60px;
+    height: 1px;
+    background: var(--accent);
+    opacity: 0.4;
+  }
+
+  .section-title {
+    font-family: var(--display);
+    font-size: clamp(36px, 4vw, 52px);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    line-height: 1;
+    margin-bottom: 60px;
+  }
+
+  /* ABOUT */
+  #about .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .about-text p {
+    font-size: 16px;
+    color: var(--muted);
+    line-height: 1.9;
+    margin-bottom: 20px;
+    font-weight: 300;
+  }
+  .about-text p strong { color: var(--text); font-weight: 500; }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+  .stat-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+  .stat-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+  }
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--accent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .stat-card:hover::before { opacity: 1; }
+  .stat-num {
+    font-family: var(--display);
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: -2px;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* SKILLS */
+  #skills { background: var(--bg2); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .skill-group {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 32px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .skill-group::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0,212,255,0.03), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .skill-group:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0,212,255,0.08);
+  }
+  .skill-group:hover::after { opacity: 1; }
+
+  .skill-icon {
+    font-size: 28px;
+    margin-bottom: 16px;
+  }
+  .skill-group-title {
+    font-family: var(--display);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 16px;
+    letter-spacing: -0.3px;
+  }
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .skill-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    background: rgba(0,212,255,0.05);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    letter-spacing: 1px;
+    transition: all 0.2s;
+  }
+  .skill-tag:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: rgba(0,212,255,0.1);
+  }
+
+  /* EXPERIENCE */
+  .exp-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 48px;
+    padding: 48px 0;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+  .exp-item::before {
+    content: '';
+    position: absolute;
+    left: -48px; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(var(--border), transparent);
+  }
+
+  .exp-date {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding-top: 4px;
+  }
+  .exp-company {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    margin-top: 6px;
+  }
+
+  .exp-right h3 {
+    font-family: var(--display);
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+  }
+  .exp-right ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .exp-right ul li {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+    padding-left: 20px;
+    position: relative;
+    font-weight: 300;
+  }
+  .exp-right ul li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 10px;
+    top: 3px;
+  }
+
+  /* PROJECTS */
+  #projects { background: var(--bg2); }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+  }
+
+  .project-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    cursor: none;
+  }
+  .project-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+    box-shadow: 0 24px 80px rgba(0,212,255,0.1);
+  }
+
+  .project-card-glow {
+    position: absolute;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .project-card:hover .project-card-glow { opacity: 1; }
+
+  .project-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--border);
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+
+  .project-card h3 {
+    font-family: var(--display);
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+    color: var(--text);
+    transition: color 0.2s;
+  }
+  .project-card:hover h3 { color: var(--accent); }
+
+  .project-subtitle {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--accent2);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .project-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 24px;
+    font-weight: 300;
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 28px;
+  }
+  .project-tag {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--accent);
+    background: rgba(0,212,255,0.08);
+    border: 1px solid rgba(0,212,255,0.2);
+    padding: 4px 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 4px;
+  }
+  .project-link:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+  .project-link::after { content: '→'; }
+
+  /* CERTIFICATIONS */
+  .certs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .cert-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 32px;
+    transition: all 0.3s;
+    position: relative;
+  }
+  .cert-card:hover {
+    border-color: var(--accent2);
+    transform: translateY(-3px);
+  }
+  .cert-icon { font-size: 32px; margin-bottom: 16px; }
+  .cert-name {
+    font-family: var(--display);
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -0.3px;
+  }
+  .cert-issuer {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .cert-badge {
+    position: absolute;
+    top: 20px; right: 20px;
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--accent2);
+    background: rgba(0,255,148,0.08);
+    border: 1px solid rgba(0,255,148,0.2);
+    padding: 3px 8px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* CONTACT */
+  #contact {
+    text-align: center;
+    padding: 120px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .contact-glow {
+    position: absolute;
+    width: 800px; height: 400px;
+    background: radial-gradient(ellipse, rgba(0,212,255,0.06) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  #contact .section-label { justify-content: center; }
+  #contact .section-label::after { display: none; }
+  #contact .section-title { margin-bottom: 20px; }
+  .contact-sub {
+    font-size: 17px;
+    color: var(--muted);
+    margin-bottom: 48px;
+    font-weight: 300;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.8;
+  }
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 24px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 11px;
+    text-decoration: none;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  }
+  .contact-link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(0,212,255,0.05);
+    transform: translateY(-2px);
+  }
+  .contact-link.primary {
+    background: var(--accent);
+    color: var(--bg);
+    border-color: var(--accent);
+    font-weight: 700;
+  }
+  .contact-link.primary:hover {
+    background: var(--accent2);
+    border-color: var(--accent2);
+    color: var(--bg);
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 28px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 2;
+  }
+  footer p {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 2px;
+  }
+  .footer-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--accent2);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .status-dot {
+    width: 6px; height: 6px;
+    background: var(--accent2);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { transform: scaleY(1); opacity: 1; }
+    50% { transform: scaleY(0.6); opacity: 0.4; }
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(0,255,148,0.4); }
+    50% { box-shadow: 0 0 0 6px rgba(0,255,148,0); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  /* Reveal animations */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Terminal typing effect */
+  .terminal {
+    background: rgba(0,0,0,0.5);
+    border: 1px solid var(--border);
+    border-radius: 0;
+    padding: 20px 24px;
+    margin-top: 48px;
+    max-width: 480px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.8;
+    position: relative;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.9s forwards;
+  }
+  .terminal::before {
+    content: '● ● ●';
+    display: block;
+    color: var(--border);
+    font-size: 10px;
+    margin-bottom: 12px;
+    letter-spacing: 4px;
+  }
+  .terminal .t-green { color: var(--accent2); }
+  .terminal .t-blue { color: var(--accent); }
+  .terminal .t-orange { color: var(--accent3); }
+  .cursor-blink {
+    display: inline-block;
+    width: 7px; height: 14px;
+    background: var(--accent);
+    animation: blink 1s infinite;
+    vertical-align: middle;
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  /* GRC knowledge pills */
+  .grc-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 24px;
+  }
+  .grc-pill {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--accent);
+    border: 1px solid rgba(0,212,255,0.25);
+    background: rgba(0,212,255,0.05);
+    padding: 6px 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+  .grc-pill:hover {
+    background: rgba(0,212,255,0.12);
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  /* Diagonal section divider */
+  .divider {
+    height: 60px;
+    background: var(--bg2);
+    clip-path: polygon(0 0, 100% 60px, 100% 100%, 0 100%);
+    margin-top: -60px;
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    section { padding: 80px 24px; }
+    #hero { padding: 120px 24px 80px; }
+    #about .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .certs-grid { grid-template-columns: 1fr 1fr; }
+    .exp-item { grid-template-columns: 1fr; gap: 12px; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="grid-bg"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo"><span>//</span> SVM.SEC</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Available for hire · Entry-level roles</div>
+    <h1 class="hero-name">
+      <span class="line1">Sri Vishnu</span>
+      <span class="line2">Mallik</span>
+    </h1>
+    <div class="hero-title">// SOC Analyst · GRC Analyst · Security Operations</div>
+    <p class="hero-desc">
+      Cybersecurity graduate specializing in threat detection, GRC frameworks, and security operations. Building the skills to protect enterprise systems — one lab at a time.
+    </p>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="mailto:srivishnugurram@gmail.com" class="btn-outline">Get In Touch</a>
+    </div>
+
+    <div class="terminal">
+      <span class="t-green">vishnu@sec-lab</span><span class="t-blue">:~$</span> whoami<br>
+      → Cybersecurity Graduate · B.Tech CSE (Cybersecurity)<br>
+      → Presidency University, Bangalore · <span class="t-orange">2026</span><br>
+      → Frameworks: <span class="t-blue">ISO 27001 · NIST CSF 2.0 · SOC 2</span><br>
+      → Status: <span class="t-green">Seeking entry-level opportunities</span> <span class="cursor-blink"></span>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">01 · About</div>
+  <h2 class="section-title reveal">Who I Am</h2>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>I'm a <strong>cybersecurity-focused Computer Science graduate</strong> with hands-on experience across the full security spectrum — from penetration testing to GRC compliance and SOC operations.</p>
+      <p>My approach combines <strong>red team thinking with blue team execution</strong>. Understanding how attackers operate makes me a stronger defender — whether that's detecting Kerberoasting in event logs or mapping audit controls to ISO 27001 Annex A.</p>
+      <p>I've built real-world simulation labs covering <strong>SIEM monitoring, Active Directory attacks, web application testing, and incident response</strong> — all documented as professional portfolio projects.</p>
+      <div class="grc-pills">
+        <div class="grc-pill">ISO 27001</div>
+        <div class="grc-pill">NIST CSF 2.0</div>
+        <div class="grc-pill">SOC 2</div>
+        <div class="grc-pill">MITRE ATT&CK</div>
+        <div class="grc-pill">OWASP Top 10</div>
+        <div class="grc-pill">CVSS v3.1</div>
+      </div>
+    </div>
+    <div class="about-stats reveal">
+      <div class="stat-card">
+        <div class="stat-num">4+</div>
+        <div class="stat-label">Lab Projects Built</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Months Internship</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">2</div>
+        <div class="stat-label">Certifications</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">10+</div>
+        <div class="stat-label">Tools Mastered</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">02 · Skills</div>
+  <h2 class="section-title reveal">Technical Arsenal</h2>
+  <div class="skills-grid">
+    <div class="skill-group reveal">
+      <div class="skill-icon">🛡️</div>
+      <div class="skill-group-title">GRC Frameworks</div>
+      <div class="skill-tags">
+        <span class="skill-tag">ISO/IEC 27001</span>
+        <span class="skill-tag">NIST CSF 2.0</span>
+        <span class="skill-tag">SOC 2 TSC</span>
+        <span class="skill-tag">NIST RMF</span>
+        <span class="skill-tag">Risk Register</span>
+        <span class="skill-tag">Audit Evidence</span>
+      </div>
+    </div>
+    <div class="skill-group reveal">
+      <div class="skill-icon">🔭</div>
+      <div class="skill-group-title">SIEM & Monitoring</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Wazuh</span>
+        <span class="skill-tag">Log Analysis</span>
+        <span class="skill-tag">Alert Triage</span>
+        <span class="skill-tag">Incident Reporting</span>
+        <span class="skill-tag">FIM</span>
+        <span class="skill-tag">IOC Analysis</span>
+      </div>
+    </div>
+    <div class="skill-group reveal">
+      <div class="skill-icon">⚔️</div>
+      <div class="skill-group-title">Penetration Testing</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Burp Suite</span>
+        <span class="skill-tag">Metasploit</span>
+        <span class="skill-tag">SQLmap</span>
+        <span class="skill-tag">Nmap</span>
+        <span class="skill-tag">OWASP Top 10</span>
+        <span class="skill-tag">CVSS</span>
+      </div>
+    </div>
+    <div class="skill-group reveal">
+      <div class="skill-icon">🏰</div>
+      <div class="skill-group-title">Active Directory</div>
+      <div class="skill-tags">
+        <span class="skill-tag">BloodHound</span>
+        <span class="skill-tag">Mimikatz</span>
+        <span class="skill-tag">Kerberoasting</span>
+        <span class="skill-tag">Pass-the-Hash</span>
+        <span class="skill-tag">Event Log Analysis</span>
+        <span class="skill-tag">IAM</span>
+      </div>
+    </div>
+    <div class="skill-group reveal">
+      <div class="skill-icon">🌐</div>
+      <div class="skill-group-title">Networking</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Wireshark</span>
+        <span class="skill-tag">Snort</span>
+        <span class="skill-tag">TCP/IP</span>
+        <span class="skill-tag">DNS / DHCP</span>
+        <span class="skill-tag">OSI Model</span>
+        <span class="skill-tag">Packet Analysis</span>
+      </div>
+    </div>
+    <div class="skill-group reveal">
+      <div class="skill-icon">💻</div>
+      <div class="skill-group-title">Platforms & OS</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Kali Linux</span>
+        <span class="skill-tag">Windows Server 2019</span>
+        <span class="skill-tag">Linux CLI</span>
+        <span class="skill-tag">Bash</span>
+        <span class="skill-tag">PowerShell</span>
+        <span class="skill-tag">Java</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">03 · Experience</div>
+  <h2 class="section-title reveal">Work History</h2>
+  <div class="exp-item reveal">
+    <div>
+      <div class="exp-date">Apr – Jun 2024</div>
+      <div class="exp-company">Helixen EvilCorp</div>
+    </div>
+    <div class="exp-right">
+      <h3>Penetration Testing Intern</h3>
+      <ul>
+        <li>Conducted web application vulnerability assessments using Burp Suite and SQLmap, aligned with OWASP Top 10 risk categories — directly applicable to IT risk identification and control gap analysis.</li>
+        <li>Documented vulnerability findings using CVSS scoring methodology, producing structured assessment reports for risk register maintenance and remediation tracking.</li>
+        <li>Assisted security analysts in preparing vulnerability reports and remediation strategies consistent with audit evidence collection and corrective action planning.</li>
+        <li>Supported security monitoring and incident documentation tasks, gaining exposure to NIST CSF Detect and Respond functions.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">04 · Projects</div>
+  <h2 class="section-title reveal">Lab Portfolio</h2>
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div class="project-card-glow" style="background:radial-gradient(circle,rgba(0,212,255,0.12),transparent);top:-60px;right:-60px;"></div>
+      <div class="project-num">PROJECT_01</div>
+      <h3>SOC Simulation Lab</h3>
+      <div class="project-subtitle">Wazuh SIEM · Alert Triage · Incident Response</div>
+      <p class="project-desc">Deployed Wazuh SIEM on Kali Linux, onboarded Windows endpoint agents, and built a full Tier 1 SOC workflow — from log ingestion to alert triage and structured incident reporting.</p>
+      <div class="project-tags">
+        <span class="project-tag">Wazuh</span>
+        <span class="project-tag">NIST CSF 2.0</span>
+        <span class="project-tag">ISO 27001</span>
+        <span class="project-tag">MITRE ATT&CK</span>
+        <span class="project-tag">Blue Team</span>
+      </div>
+      <a href="https://github.com/srivishnumallik/soc-wazuh-lab" class="project-link" target="_blank">View on GitHub</a>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-card-glow" style="background:radial-gradient(circle,rgba(255,107,53,0.1),transparent);top:-60px;right:-60px;"></div>
+      <div class="project-num">PROJECT_02</div>
+      <h3>Active Directory Attack Lab</h3>
+      <div class="project-subtitle">BloodHound · Mimikatz · Event Log Analysis</div>
+      <p class="project-desc">Built a Windows Server 2019 AD environment, simulated Kerberoasting and Pass-the-Hash attacks, then detected them via Windows Event Log analysis mapped to MITRE ATT&CK TTPs.</p>
+      <div class="project-tags">
+        <span class="project-tag">BloodHound</span>
+        <span class="project-tag">Mimikatz</span>
+        <span class="project-tag">MITRE ATT&CK</span>
+        <span class="project-tag">Red + Blue</span>
+        <span class="project-tag">IAM</span>
+      </div>
+      <a href="https://github.com/srivishnumallik/ad-attack-lab" class="project-link" target="_blank">View on GitHub</a>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-card-glow" style="background:radial-gradient(circle,rgba(0,255,148,0.1),transparent);top:-60px;right:-60px;"></div>
+      <div class="project-num">PROJECT_03</div>
+      <h3>Web App Security Testing</h3>
+      <div class="project-subtitle">Burp Suite · DVWA · OWASP Top 10</div>
+      <p class="project-desc">Executed a full web application pentest against DVWA, identifying SQLi, XSS, CSRF, and IDOR vulnerabilities. Produced a formal report with CVSS scores and remediation recommendations.</p>
+      <div class="project-tags">
+        <span class="project-tag">Burp Suite</span>
+        <span class="project-tag">SQLmap</span>
+        <span class="project-tag">OWASP</span>
+        <span class="project-tag">CVSS 9.8</span>
+        <span class="project-tag">Wireshark</span>
+      </div>
+      <a href="https://github.com/srivishnumallik/dvwa-webapp-lab" class="project-link" target="_blank">View on GitHub</a>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-card-glow" style="background:radial-gradient(circle,rgba(0,212,255,0.08),transparent);top:-60px;right:-60px;"></div>
+      <div class="project-num">PROJECT_04</div>
+      <h3>GRC Documentation Lab</h3>
+      <div class="project-subtitle">ISO 27001 · NIST CSF · Incident Response Playbook</div>
+      <p class="project-desc">Created professional GRC artefacts: ISO 27001 controls checklist, NIST CSF assessment template, IT risk register, and a 4-playbook Incident Response guide aligned with NIST SP 800-61.</p>
+      <div class="project-tags">
+        <span class="project-tag">ISO 27001</span>
+        <span class="project-tag">NIST CSF 2.0</span>
+        <span class="project-tag">SOC 2</span>
+        <span class="project-tag">IR Playbook</span>
+        <span class="project-tag">Risk Register</span>
+      </div>
+      <a href="https://github.com/srivishnumallik/grc-lab" class="project-link" target="_blank">View on GitHub</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-label">05 · Certifications</div>
+  <h2 class="section-title reveal">Credentials</h2>
+  <div class="certs-grid">
+    <div class="cert-card reveal">
+      <div class="cert-badge">Earned</div>
+      <div class="cert-icon">🏅</div>
+      <div class="cert-name">Microsoft SOC Foundations</div>
+      <div class="cert-issuer">Microsoft</div>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-badge">Earned</div>
+      <div class="cert-icon">🏅</div>
+      <div class="cert-name">Google Cybersecurity Professional</div>
+      <div class="cert-issuer">Google / Coursera</div>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-badge" style="color:var(--accent3);background:rgba(255,107,53,0.08);border-color:rgba(255,107,53,0.2);">Planned</div>
+      <div class="cert-icon">🎯</div>
+      <div class="cert-name">CompTIA Security+</div>
+      <div class="cert-issuer">CompTIA — In Progress</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-glow"></div>
+  <div class="section-label">06 · Contact</div>
+  <h2 class="section-title reveal">Let's Connect</h2>
+  <p class="contact-sub reveal">Open to entry-level SOC Analyst, GRC Analyst, and Information Security Analyst roles. Let's talk.</p>
+  <div class="contact-links reveal">
+    <a href="mailto:srivishnugurram@gmail.com" class="contact-link primary">📧 Email Me</a>
+    <a href="https://linkedin.com/in/sri-vishnu-mallik" class="contact-link" target="_blank">💼 LinkedIn</a>
+    <a href="https://github.com/srivishnumallik" class="contact-link" target="_blank">🐙 GitHub</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2024 Sri Vishnu Mallik · srivishnugurram@gmail.com</p>
+  <div class="footer-status">
+    <div class="status-dot"></div>
+    Open to Opportunities
+  </div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx - 4 + 'px';
+    cursor.style.top = my - 4 + 'px';
+  });
+
+  function animRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx - 18 + 'px';
+    ring.style.top = ry - 18 + 'px';
+    requestAnimationFrame(animRing);
+  }
+  animRing();
+
+  document.querySelectorAll('a, button, .project-card, .skill-group, .stat-card, .cert-card').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'scale(2.5)';
+      ring.style.transform = 'scale(1.5)';
+      ring.style.borderColor = 'var(--accent2)';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'scale(1)';
+      ring.style.transform = 'scale(1)';
+      ring.style.borderColor = 'var(--accent)';
+    });
+  });
+
+  // Nav scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>
